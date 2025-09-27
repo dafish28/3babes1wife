@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đấu giá các cô nàng — Chọn</title>
+  <style>
+    :root{--bg:#f6f7f9;--card:#fff;--accent:#2b8bd6}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);margin:0;padding:32px;color:#111}
+    .container{max-width:760px;margin:0 auto}
+    h1{margin:0 0 18px;font-size:28px;text-align:center}
+    .choices{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .choice{background:var(--card);border-radius:10px;padding:18px 22px;min-width:180px;text-align:center;cursor:pointer;box-shadow:0 6px 20px rgba(18,20,30,0.06);transition:transform .15s}
+    .choice:hover{transform:translateY(-6px)}
+    .choice .name{font-weight:700;margin-bottom:6px}
+    .msg{max-width:720px;margin:20px auto 0;padding:14px 18px;border-radius:10px;background:#fff;box-shadow:0 8px 28px rgba(2,6,23,0.06);font-size:18px;text-align:center;min-height:64px}
+    footer{max-width:760px;margin:28px auto 0;text-align:center;color:#666}
+    @media (max-width:520px){.choice{min-width:140px;padding:12px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Đấu giá các cô nàng</h1>
+
+    <div class="choices" role="list">
+      <div class="choice" role="listitem" tabindex="0" onclick="show('Yuki')" onkeypress="if(event.key==='Enter') show('Yuki')">
+        <div class="name">Yuki</div>
+        <div class="info">Chọn Yuki</div>
+      </div>
+
+      <div class="choice" role="listitem" tabindex="0" onclick="show('Chelsea')" onkeypress="if(event.key==='Enter') show('Chelsea')">
+        <div class="name">Chelsea</div>
+        <div class="info">Chọn Chelsea</div>
+      </div>
+
+      <div class="choice" role="listitem" tabindex="0" onclick="show('Violet')" onkeypress="if(event.key==='Enter') show('Violet')">
+        <div class="name">Violet</div>
+        <div class="info">Chọn Violet</div>
+      </div>
+    </div>
+
+    <div class="msg" id="message">Nhấn vào một lựa chọn để xem thông điệp.</div>
+
+    <footer>Ghi chú: tôi đã loại bỏ ngôn ngữ phân biệt chủng tộc nhưng giữ lại phong cách bạn yêu cầu.</footer>
+  </div>
+
+  <script>
+    // The original requested line that targeted a protected group (\"white\") was removed
+    // and replaced with a non-discriminatory alternative.
+    const texts = {
+      'Yuki': \"we aint selling these ones\",
+      'Chelsea': 'Con lỉa này u know my fav color is blue',
+      'Violet': \"gud choice i oint like violet anyway she's fat\"
+    };
+
+    function show(name){
+      const el = document.getElementById('message');
+      el.textContent = texts[name] || '';
+    }
+  </script>
+</body>
+</html>
